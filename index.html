@@ -70,8 +70,18 @@
     :focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; border-radius: 6px; }
 
     /* ---------- Apertura: il logo, con le righe del libro aperto che si allungano fino ai bordi ---------- */
-    .copertina { padding: 34px 0 0; }
-    .marchio { --largo: min(400px, 84vw); position: relative; width: var(--largo); margin: 0 auto; }
+    .copertina { padding: 0; }
+    /* disegno ad acquerello dell'esterno: sfuma nella pagina ai lati e in basso */
+    .esterno { max-width: 980px; margin: 0 auto; }
+    .esterno img { width: 100%; height: clamp(230px, 58vw, 470px); object-fit: cover; object-position: 55% 45%; background: #E9E2D2 center / cover no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 99%), linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to bottom, #000 70%, transparent 99%), linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+              mask-composite: intersect; }
+    @media (max-width: 600px) {
+      .esterno img { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 99%); mask-image: linear-gradient(to bottom, #000 72%, transparent 99%); }
+    }
+    .marchio { --largo: min(400px, 84vw); position: relative; width: var(--largo); margin: -18px auto 0; }
     .marchio .logo { position: relative; z-index: 1; width: 100%; height: auto; }
     .righe { position: absolute; inset: 0; pointer-events: none; }
     .righe i { position: absolute; left: 50%; width: 100vw; margin-left: -50vw; height: 2px; border-radius: 2px;
@@ -186,9 +196,11 @@
       @keyframes appari { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
       @keyframes allunga { from { transform: scaleX(.18); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
       @keyframes sali { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-      .js:not(.pronta) .marchio .logo, .js:not(.pronta) .righe i,
+      @keyframes emergi { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+      .js:not(.pronta) .esterno img, .js:not(.pronta) .marchio .logo, .js:not(.pronta) .righe i,
       .js:not(.pronta) .benvenuto > * { opacity: 0; }
-      .pronta .marchio .logo { animation: appari .8s cubic-bezier(.2,.7,.2,1) both; }
+      .pronta .esterno img { animation: emergi 1.4s cubic-bezier(.2,.7,.2,1) both; }
+      .pronta .marchio .logo { animation: appari .8s .25s cubic-bezier(.2,.7,.2,1) both; }
       .pronta .righe i { animation: allunga 1.3s cubic-bezier(.3,.7,.1,1) both; }
       .pronta .righe i:nth-child(1) { animation-delay: .35s; }
       .pronta .righe i:nth-child(2) { animation-delay: .43s; }
@@ -231,6 +243,11 @@
 
   <main>
     <header class="copertina">
+      <div class="esterno">
+        <img src="assets/esterno-960.webp" srcset="assets/esterno-640.webp 640w, assets/esterno-960.webp 960w, assets/esterno-1280.webp 1280w" sizes="(max-width: 980px) 100vw, 980px"
+          width="1280" height="714" decoding="async" fetchpriority="high" style="background-image: url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAADQBQCdASogABIAPu1iqU2ppaOiMAgBMB2JQBdg7wO8E+9FCiMufXzq0zdx510n/5rTiuJC1T8cAP6UUcmq2JD9Ii4AkHcDCuGw020sww7zwf/IHZx1XoRL8pp1yDCua1uQGFCjddyI1mAnZza4QwTZm/cZa7SjwYfqUgktMqDczCoqvYaVYwjuE2QGWwHyeSdcgoEGsoSNMYngmCcld2oFR52exAeiXHoerzNXTyeRavrKj6BixOWgHpjmRuWjtIJq8NLXuWTjpK3ezExZ/VXOERNgRhwR0rq+zF6/ekP48EQ3Q9v8QAAA)"
+          alt="Disegno ad acquerello dell'ingresso della chiesa, con l'insegna «Chiesa Cristiana Evangelica A.D.I.», in una via di Chieri con una cupola sullo sfondo.">
+      </div>
       <div class="marchio">
         <div class="righe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <img class="logo" src="assets/logo.webp" width="600" height="323" fetchpriority="high" alt="Chiesa Evangelica Pentecostale ADI Chieri">
