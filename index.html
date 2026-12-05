@@ -62,7 +62,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body { background: var(--carta); color: var(--testo); font-family: var(--f-testi); font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
+    body { background: linear-gradient(180deg, #DFE9F8 0, var(--carta) 560px) no-repeat, var(--carta); color: var(--testo); font-family: var(--f-testi); font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
     img, svg { display: block; }
     a { color: inherit; }
     .colonna { max-width: var(--colonna); margin: 0 auto; padding: 0 22px; }
@@ -88,14 +88,17 @@
 
     .benvenuto { text-align: center; margin-top: 34px; }
     h1 { font-family: var(--f-titoli); font-weight: 750; font-size: clamp(2.6rem, 10vw, 3.7rem); line-height: .98; letter-spacing: -.025em; color: var(--blu); }
-    .intro { font-size: 1.125rem; line-height: 1.55; max-width: 28em; margin: 16px auto 0; }
+    .intro { font-size: 1.15rem; line-height: 1.55; max-width: 27em; margin: 16px auto 0; }
 
-    .orari { margin: 30px auto 0; max-width: 460px; background: var(--bianco); border-radius: 20px; padding: 8px 22px 18px; border: 1px solid #DCE5F2; text-align: left; }
-    .orario { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 14px 0; font-family: var(--f-titoli); font-weight: 700; font-size: 1.25rem; }
-    .orario + .orario { border-top: 1px solid #E6ECF5; }
-    .orario .ora { color: var(--blu); }
-    .indirizzo { display: flex; gap: 8px; align-items: center; justify-content: center; padding-top: 14px; border-top: 1px solid #E6ECF5;
-      font-family: var(--f-titoli); font-size: 1rem; line-height: 1.35; color: var(--ardesia); }
+    /* i due appuntamenti: l'ora grande, da leggere al volo */
+    .orari { margin: 30px auto 0; max-width: 460px; }
+    .giorni { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .giorno { background: var(--bianco); border-radius: 22px; padding: 18px 12px 20px; border: 1px solid #D8E3F3;
+      box-shadow: 0 14px 30px -20px rgba(44,92,174,.55); }
+    .giorno small { display: block; font-family: var(--f-titoli); font-weight: 650; font-size: 1.05rem; color: var(--ardesia); }
+    .giorno b { display: block; margin-top: 4px; font-family: var(--f-titoli); font-weight: 800; font-size: clamp(2.3rem, 11vw, 2.9rem); line-height: 1; letter-spacing: -.035em; color: var(--blu); font-variant-numeric: tabular-nums; }
+    .indirizzo { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px;
+      font-family: var(--f-titoli); font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: var(--testo); }
     .indirizzo .icona { color: var(--blu); }
     .accoglienza { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
     .accoglienza span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--cielo); color: var(--blu-scuro);
@@ -105,7 +108,7 @@
     .azioni { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 18px auto 0; }
     .tasto { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 22px; border-radius: 999px;
       font-family: var(--f-titoli); font-weight: 650; font-size: 1.08rem; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
-    .tasto.pieno { background: var(--blu); color: var(--bianco); }
+    .tasto.pieno { background: var(--blu); color: var(--bianco); box-shadow: 0 12px 24px -14px rgba(44,92,174,.8); }
     .tasto.pieno:hover { background: var(--blu-scuro); }
     .tasto.vuoto { border: 2px solid var(--blu); color: var(--blu); }
     .tasto.vuoto:hover { background: var(--cielo); }
@@ -132,6 +135,12 @@
     .punti h3 { font-family: var(--f-titoli); font-weight: 700; font-size: 1.12rem; line-height: 1.25; color: var(--blu); margin-bottom: 2px; }
     .punti a, .sezione > p a { color: var(--blu); text-underline-offset: 3px; text-decoration-color: rgba(44,92,174,.4); }
     .punti a:hover, .sezione > p a:hover { text-decoration-color: var(--blu); }
+
+    /* versetto: una pausa tipografica tra le sezioni */
+    .versetto { margin-top: 76px; text-align: center; }
+    .versetto blockquote { font-family: var(--f-testi); font-size: clamp(1.45rem, 5.6vw, 1.9rem); line-height: 1.35; color: var(--blu-scuro); max-width: 21em; margin: 0 auto; }
+    .versetto blockquote::before { content: "“"; display: block; font-family: var(--f-titoli); font-weight: 800; font-size: 4.5rem; line-height: .7; color: var(--cielo-vivo); margin-bottom: 4px; }
+    .versetto cite { display: block; margin-top: 14px; font-family: var(--f-titoli); font-style: normal; font-weight: 650; color: var(--ardesia); }
 
     .social { display: flex; gap: 12px; margin-top: 20px; }
     .social .tasto { flex: 1; min-height: 50px; }
@@ -234,12 +243,14 @@
       </div>
 
       <div class="benvenuto colonna">
-        <h1>Ti aspettiamo</h1>
-        <p class="intro">Siamo una chiesa evangelica a Chieri. Tutti sono benvenuti: puoi venire anche solo per ascoltare.</p>
+        <h1>Qui c’è posto anche per te</h1>
+        <p class="intro">Siamo una chiesa evangelica a Chieri e ti accogliamo così come sei. Non serve prenotare: vieni quando vuoi, anche solo per ascoltare.</p>
 
         <div class="orari">
-          <div class="orario"><span>Giovedì</span><span class="ora">ore 19:00</span></div>
-          <div class="orario"><span>Domenica</span><span class="ora">ore 17:30</span></div>
+          <div class="giorni">
+            <p class="giorno"><small>Giovedì</small><b>19:00</b></p>
+            <p class="giorno"><small>Domenica</small><b>17:30</b></p>
+          </div>
           <p class="indirizzo">
             <svg class="icona" aria-hidden="true"><use href="#i-pin"/></svg>
             <span>Via San Giacomo 1, 10023 Chieri (TO)</span>
@@ -265,38 +276,43 @@
       <div class="riquadro">
         <span class="mani"><svg class="icona" aria-hidden="true"><use href="#i-mani"/></svg></span>
         <div>
-          <h2 id="lis">Supporto in LIS</h2>
-          <p>Le persone sorde sono le benvenute: ai nostri incontri c’è il supporto nella Lingua dei Segni Italiana.</p>
+          <h2 id="lis">Nessuno resta fuori</h2>
+          <p>Le persone sorde qui sono di casa: ai nostri incontri c’è il supporto nella Lingua dei Segni Italiana.</p>
         </div>
       </div>
     </section>
 
     <section class="colonna sezione" aria-labelledby="prima-volta">
-      <h2 id="prima-volta">È la tua prima volta?</h2>
-      <p>Ti accoglieremo con piacere. Ecco qualche informazione utile.</p>
+      <h2 id="prima-volta">La prima volta? Ti mettiamo a tuo agio</h2>
+      <p>Entrare in una chiesa che non conosci può emozionare. Ecco cosa sapere prima di venire.</p>
       <ul class="punti">
         <li>
           <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-bambini"/></svg></span>
-          <div><h3>Per i bambini</h3><p>La domenica c’è la scuola domenicale: con giochi e attività, i bambini scoprono le storie della Bibbia.</p></div>
+          <div><h3>Anche i più piccoli hanno il loro spazio</h3><p>La domenica c’è la scuola domenicale: tra giochi e attività, i bambini scoprono le storie della Bibbia mentre tu segui l’incontro.</p></div>
         </li>
         <li>
           <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-auto"/></svg></span>
-          <div><h3>Parcheggio</h3><p>Puoi lasciare l’auto nei parcheggi pubblici della zona. Sulle strisce blu controlla i cartelli per orari e tariffe.</p></div>
+          <div><h3>Dove lasciare l’auto</h3><p>Puoi lasciare l’auto nei parcheggi pubblici della zona. Sulle strisce blu controlla i cartelli per orari e tariffe.</p></div>
         </li>
         <li>
           <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-instagram"/></svg></span>
-          <div><h3>Vuoi conoscerci prima?</h3><p>Su <a href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">Instagram</a> e <a href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank" rel="noopener">Facebook</a> trovi foto e video dei nostri incontri, così puoi farti un’idea di come viviamo i culti.</p></div>
+          <div><h3>Sbirciaci prima sui social</h3><p>Su <a href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">Instagram</a> e <a href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank" rel="noopener">Facebook</a> trovi foto e video dei nostri incontri: quando arriverai, ti sembrerà di conoscerci già.</p></div>
         </li>
         <li>
           <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-domanda"/></svg></span>
-          <div><h3>Hai una domanda?</h3><p><a href="https://wa.me/393487748898?text=Ciao!%20Vorrei%20qualche%20informazione%20sulla%20chiesa." target="_blank" rel="noopener">Scrivici su WhatsApp</a> prima di venire: ti rispondiamo volentieri.</p></div>
+          <div><h3>Una domanda? Chiedi pure</h3><p><a href="https://wa.me/393487748898?text=Ciao!%20Vorrei%20qualche%20informazione%20sulla%20chiesa." target="_blank" rel="noopener">Scrivici su WhatsApp</a>: ti rispondiamo volentieri, senza alcun impegno.</p></div>
         </li>
       </ul>
     </section>
 
+    <figure class="colonna versetto">
+      <blockquote>Venite a me, voi tutti che siete affaticati e oppressi, e io vi darò riposo.</blockquote>
+      <figcaption><cite>Matteo 11:28</cite></figcaption>
+    </figure>
+
     <section class="colonna sezione" aria-labelledby="chi-siamo">
       <h2 id="chi-siamo">Chi siamo</h2>
-      <p>Siamo una comunità cristiana evangelica pentecostale. Ci riuniamo per pregare, lodare Dio e ascoltare la Bibbia, e crediamo che Gesù possa cambiare la vita di chiunque, ancora oggi.</p>
+      <p>Siamo una comunità cristiana evangelica pentecostale: persone diverse, unite dalla fede in Gesù. Ci ritroviamo per pregare, cantare e ascoltare la Bibbia, e crediamo che Gesù possa cambiare la vita di chiunque, ancora oggi.</p>
       <p>Facciamo parte delle Chiese Cristiane Evangeliche «Assemblee di Dio in Italia» (ADI), presenti in tutta Italia.</p>
       <div class="social">
         <a class="tasto vuoto" href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">
@@ -311,12 +327,12 @@
     <section class="contatti" aria-labelledby="contatti">
       <div class="colonna">
         <h2 id="contatti">Restiamo in contatto</h2>
-        <p class="sotto">Scrivici o seguici sui social.</p>
+        <p class="sotto">Un messaggio, una mail o un «mi piace»: scegli tu come salutarci.</p>
 
         <ul class="elenco">
           <li><a class="contatto" href="https://wa.me/393487748898?text=Ciao!%20Vorrei%20qualche%20informazione%20sulla%20chiesa." target="_blank" rel="noopener">
             <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-chat"/></svg></span>
-            <span class="testo"><b>WhatsApp</b><span>348 774 8898</span></span>
+            <span class="testo"><b>WhatsApp</b><span>348 774 8898, il modo più veloce per sentirci</span></span>
             <svg class="icona freccia" aria-hidden="true"><use href="#i-freccia"/></svg></a></li>
           <li><a class="contatto" href="mailto:adichieri@gmail.com?subject=Informazioni">
             <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-mail"/></svg></span>
