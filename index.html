@@ -3,209 +3,378 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chiesa di Chieri</title>
+  <title>Chiesa Evangelica Pentecostale ADI Chieri</title>
+  <meta name="description" content="Chiesa evangelica a Chieri, in Via San Giacomo 1. Ci incontriamo il giovedì alle 19:00 e la domenica alle 17:30. Ingresso libero, supporto LIS. Tutti sono benvenuti.">
+  <meta name="theme-color" content="#F5F8FC">
+
+  <!-- Anteprima quando il link viene condiviso (WhatsApp, Facebook…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Chiesa Evangelica Pentecostale ADI Chieri">
+  <meta property="og:description" content="Ti aspettiamo in Via San Giacomo 1: giovedì ore 19:00, domenica ore 17:30. Ingresso libero, supporto LIS.">
+  <meta property="og:url" content="https://chiesaevangelicadichieri.github.io/info-contatti/">
+  <meta property="og:image" content="https://chiesaevangelicadichieri.github.io/info-contatti/assets/anteprima.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/icona.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/logo.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // L'apertura parte quando logo e font sono pronti (vedi fondo pagina), al massimo dopo 1,5 secondi.
+    (function (d) {
+      d.classList.add("js");
+      window.apri = function () { d.classList.add("pronta"); };
+      setTimeout(window.apri, 1500);
+    })(document.documentElement);
+  </script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f3f3f3;
-      color: #333;
-      margin: 0;
-      padding: 0;
-      text-align: center;
+    /* Font con licenza SIL OFL 1.1 (assets/fonts/LICENSE-*.txt), gli stessi della pagina di Savigliano. */
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 400 800; font-style: normal; font-display: swap;
+      src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2"); }
+    @font-face { font-family: "Literata"; font-weight: 400; font-style: normal; font-display: swap;
+      src: url("assets/fonts/literata.woff2") format("woff2"); }
+    @font-face { font-family: "Bricolage riserva"; src: local("Arial"), local("Helvetica"), local("Roboto");
+      size-adjust: 102%; ascent-override: 91%; descent-override: 26%; line-gap-override: 0%; }
+    @font-face { font-family: "Literata riserva"; src: local("Georgia"), local("Times New Roman"), local("Noto Serif");
+      size-adjust: 108%; ascent-override: 109%; descent-override: 28.5%; line-gap-override: 0%; }
+
+    /* Colori presi dal logo: il blu della colomba e di «Chieri», il grigio di «ADI» */
+    :root {
+      color-scheme: light;
+      --blu: #2C5CAE;
+      --blu-scuro: #234A8C;
+      --ardesia: #5F5F5B;
+      --notte: #0F2347;
+      --notte-2: #0B1B38;
+      --cielo: #E6EEF9;
+      --cielo-vivo: #A9C6F2;
+      --carta: #F5F8FC;
+      --bianco: #FFFFFF;
+      --testo: #1B1F27;
+      --notte-testo: #C6D3EA;
+      --f-titoli: "Bricolage Grotesque", "Bricolage riserva", Arial, sans-serif;
+      --f-testi: "Literata", "Literata riserva", Georgia, serif;
+      --colonna: 620px;
     }
 
-    header {
-      padding: 20px 0;
-      background-color: #ffffff;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { background: var(--carta); color: var(--testo); font-family: var(--f-testi); font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
+    img, svg { display: block; }
+    a { color: inherit; }
+    .colonna { max-width: var(--colonna); margin: 0 auto; padding: 0 22px; }
+    .icona { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; border-radius: 6px; }
 
-    header img.logo-chiesa {
-      width: 150px;
-      height: auto;
-      margin-bottom: 0;
-    }
+    /* ---------- Apertura: il logo, con le righe del libro aperto che si allungano fino ai bordi ---------- */
+    .copertina { padding: 34px 0 0; }
+    .marchio { --largo: min(400px, 84vw); position: relative; width: var(--largo); margin: 0 auto; }
+    .marchio .logo { position: relative; z-index: 1; width: 100%; height: auto; }
+    .righe { position: absolute; inset: 0; pointer-events: none; }
+    .righe i { position: absolute; left: 50%; width: 100vw; margin-left: -50vw; height: 2px; border-radius: 2px;
+      /* le righe partono dai bordi del logo (al centro restano quelle disegnate nel logo) e sfumano verso i lati */
+      --vuoto: linear-gradient(to right, transparent 0, #000 10%, #000 calc(50% - var(--largo) / 2 + 24px), transparent calc(50% - var(--largo) / 2 + 40px),
+        transparent calc(50% + var(--largo) / 2 - 40px), #000 calc(50% + var(--largo) / 2 - 24px), #000 90%, transparent 100%);
+      -webkit-mask-image: var(--vuoto); mask-image: var(--vuoto); }
+    /* posizioni e colori delle cinque righe del logo, dall'alto */
+    .righe i:nth-child(1) { top: 83.6%; background: var(--blu); }
+    .righe i:nth-child(2) { top: 86.5%; background: var(--ardesia); opacity: .75; }
+    .righe i:nth-child(3) { top: 89.4%; background: var(--blu); }
+    .righe i:nth-child(4) { top: 91.9%; background: var(--ardesia); opacity: .75; }
+    .righe i:nth-child(5) { top: 94.7%; background: var(--blu); }
 
-    .info {
-      margin-bottom: 30px;
-    }
+    .benvenuto { text-align: center; margin-top: 34px; }
+    h1 { font-family: var(--f-titoli); font-weight: 750; font-size: clamp(2.6rem, 10vw, 3.7rem); line-height: .98; letter-spacing: -.025em; color: var(--blu); }
+    .intro { font-size: 1.125rem; line-height: 1.55; max-width: 28em; margin: 16px auto 0; }
 
-    .info h1 {
-      font-size: 1.5rem;
-      margin: 5px 0 0 0;
-      line-height: 1.2;
-    }
+    .orari { margin: 30px auto 0; max-width: 460px; background: var(--bianco); border-radius: 20px; padding: 8px 22px 18px; border: 1px solid #DCE5F2; text-align: left; }
+    .orario { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 14px 0; font-family: var(--f-titoli); font-weight: 700; font-size: 1.25rem; }
+    .orario + .orario { border-top: 1px solid #E6ECF5; }
+    .orario .ora { color: var(--blu); }
+    .indirizzo { display: flex; gap: 8px; align-items: center; justify-content: center; padding-top: 14px; border-top: 1px solid #E6ECF5;
+      font-family: var(--f-titoli); font-size: 1rem; line-height: 1.35; color: var(--ardesia); }
+    .indirizzo .icona { color: var(--blu); }
+    .accoglienza { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+    .accoglienza span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--cielo); color: var(--blu-scuro);
+      font-family: var(--f-titoli); font-weight: 600; font-size: .92rem; }
+    .accoglienza .icona { width: 17px; height: 17px; }
 
-    /* Stile per il sottotitolo: "Assemblee di Dio in Italia" */
-    .info h1 .subtitle {
-      display: block;
-      font-size: 0.9em;
-      font-weight: bold; /* Reso grassetto come richiesto */
-      margin-top: 5px;
-    }
+    .azioni { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 18px auto 0; }
+    .tasto { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 22px; border-radius: 999px;
+      font-family: var(--f-titoli); font-weight: 650; font-size: 1.08rem; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+    .tasto.pieno { background: var(--blu); color: var(--bianco); }
+    .tasto.pieno:hover { background: var(--blu-scuro); }
+    .tasto.vuoto { border: 2px solid var(--blu); color: var(--blu); }
+    .tasto.vuoto:hover { background: var(--cielo); }
+    .tasto:active { transform: scale(.98); }
 
-    .info p {
-      margin: 5px 0;
-      font-size: 0.9rem;
-    }
+    /* ---------- Sezioni ---------- */
+    .sezione { margin-top: 72px; }
+    h2 { font-family: var(--f-titoli); font-weight: 700; font-size: clamp(1.75rem, 6vw, 2.15rem); line-height: 1.05; letter-spacing: -.015em; }
+    .sezione > p { margin-top: 12px; }
+    .sezione > p + p { margin-top: 12px; }
 
-    .buttons {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      padding-bottom: 40px;
-    }
-    
-    .buttons h2 {
-        font-size: 1.2rem;
-    }
+    /* LIS: il punto che distingue Chieri */
+    .lis { margin-top: 56px; }
+    .lis .riquadro { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; padding: 24px; border-radius: 24px; background: var(--blu); color: var(--bianco); }
+    .lis .mani { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
+    .lis .mani .icona { width: 36px; height: 36px; stroke-width: 1.6; }
+    .lis h2 { color: var(--bianco); font-size: clamp(1.45rem, 5vw, 1.7rem); }
+    .lis p { margin-top: 6px; color: #E3ECFA; }
 
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 250px;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 6px;
-      color: white;
-      font-size: 16px;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
+    .punti { list-style: none; margin-top: 10px; }
+    .punti li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; }
+    .punti li + li { border-top: 1px solid #DCE5F2; }
+    .punti .segno { width: 44px; height: 44px; border-radius: 50%; background: var(--cielo); color: var(--blu); display: grid; place-items: center; }
+    .punti h3 { font-family: var(--f-titoli); font-weight: 700; font-size: 1.12rem; line-height: 1.25; color: var(--blu); margin-bottom: 2px; }
+    .punti a, .sezione > p a { color: var(--blu); text-underline-offset: 3px; text-decoration-color: rgba(44,92,174,.4); }
+    .punti a:hover, .sezione > p a:hover { text-decoration-color: var(--blu); }
 
-    .btn img {
-      width: 24px;
-      height: 24px;
-    }
+    .social { display: flex; gap: 12px; margin-top: 20px; }
+    .social .tasto { flex: 1; min-height: 50px; }
 
-    .facebook { background-color: #3b5998; }
-    .instagram { background-color: #E4405F; }
-    .whatsapp { background-color: #25D366; }
-    .gmail { background-color: #DB4437; }
+    /* ---------- Contatti (fondo scuro) ---------- */
+    .contatti { margin-top: 80px; padding: 56px 0 48px; color: var(--bianco); background: var(--notte); border-top-left-radius: 40px; }
+    .contatti h2 { color: var(--bianco); }
+    .contatti .sotto { color: var(--notte-testo); margin-top: 10px; }
+    .elenco { list-style: none; margin-top: 18px; }
+    .contatto { display: flex; align-items: center; gap: 16px; padding: 16px 4px; text-decoration: none; border-top: 1px solid rgba(198,211,234,.18); }
+    .elenco li:last-child .contatto { border-bottom: 1px solid rgba(198,211,234,.18); }
+    .contatto .segno { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; background: rgba(255,255,255,.08); color: var(--cielo-vivo); transition: background-color .2s, color .2s; }
+    .contatto .testo { flex: 1; min-width: 0; }
+    .contatto b { display: block; font-family: var(--f-titoli); font-weight: 650; font-size: 1.1rem; line-height: 1.25; }
+    .contatto span span { display: block; font-size: .95rem; line-height: 1.4; color: var(--notte-testo); overflow-wrap: anywhere; }
+    .contatto .freccia { width: 20px; height: 20px; color: var(--notte-testo); transition: transform .2s; }
+    .contatto:hover .segno { background: var(--cielo-vivo); color: var(--notte); }
+    .contatto:hover .freccia { transform: translateX(3px); color: var(--cielo-vivo); }
+    .contatti :focus-visible, footer :focus-visible { outline-color: var(--cielo-vivo); }
 
-    .adi {
-      background-color: #4db8ff;
-      color: white;
-      font-weight: bold;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      transition: background-color 0.2s ease;
-    }
+    .altrove { margin-top: 44px; padding: 24px; border-radius: 20px; border: 1px solid rgba(169,198,242,.4); }
+    .altrove h3 { font-family: var(--f-titoli); font-weight: 700; font-size: 1.3rem; color: var(--cielo-vivo); }
+    .altrove p { color: var(--notte-testo); margin: 6px 0 16px; }
+    .altrove .tasto { border: 2px solid var(--cielo-vivo); color: var(--bianco); }
+    .altrove .tasto:hover { background: rgba(169,198,242,.14); }
 
-    .adi img {
-      height: 30px;
-      width: auto;
-      max-width: 100%;
-      display: block;
-    }
+    /* ---------- Piede ---------- */
+    footer { background: var(--notte-2); color: var(--notte-testo); padding: 40px 0 32px; font-family: var(--f-titoli); font-size: .95rem; line-height: 1.45; }
+    .link-adi { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--bianco); padding: 14px; margin: 0 -14px; border-radius: 16px; transition: background-color .2s; }
+    .link-adi:hover { background: rgba(255,255,255,.06); }
+    .link-adi img { width: 60px; height: 60px; border-radius: 12px; background: #fff; padding: 3px; flex: none; }
+    .link-adi small { display: block; font-size: .9rem; color: var(--notte-testo); }
+    .link-adi b { display: block; font-weight: 650; font-size: 1.1rem; }
+    .link-adi .vai { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--cielo-vivo); font-size: .95rem; }
+    .link-adi .vai .icona { width: 16px; height: 16px; transition: transform .2s; }
+    .link-adi:hover .vai .icona { transform: translateX(3px); }
+    .fondo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(198,211,234,.16); }
+    .fondo .nome-chiesa b { display: block; color: var(--bianco); font-weight: 650; }
+    .su { display: inline-flex; align-items: center; gap: 6px; color: var(--notte-testo); text-decoration: none; padding: 8px 14px; border: 1px solid rgba(198,211,234,.3); border-radius: 999px; transition: border-color .2s, color .2s; }
+    .su:hover { color: var(--cielo-vivo); border-color: var(--cielo-vivo); }
+    .su .icona { width: 16px; height: 16px; transform: rotate(-90deg); }
 
-    .adi:hover {
-      background-color: #1a90d8;
+    /* ---------- Un solo momento animato: l'apertura ----------
+       Solo con JavaScript attivo e se il dispositivo non chiede di ridurre il movimento: altrimenti tutto è già visibile. */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes appari { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+      @keyframes allunga { from { transform: scaleX(.18); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+      @keyframes sali { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .js:not(.pronta) .marchio .logo, .js:not(.pronta) .righe i,
+      .js:not(.pronta) .benvenuto > * { opacity: 0; }
+      .pronta .marchio .logo { animation: appari .8s cubic-bezier(.2,.7,.2,1) both; }
+      .pronta .righe i { animation: allunga 1.3s cubic-bezier(.3,.7,.1,1) both; }
+      .pronta .righe i:nth-child(1) { animation-delay: .35s; }
+      .pronta .righe i:nth-child(2) { animation-delay: .43s; }
+      .pronta .righe i:nth-child(3) { animation-delay: .51s; }
+      .pronta .righe i:nth-child(4) { animation-delay: .59s; }
+      .pronta .righe i:nth-child(5) { animation-delay: .67s; }
+      .pronta .benvenuto > * { animation: sali .7s cubic-bezier(.2,.7,.2,1) both; }
+      .pronta .benvenuto > :nth-child(1) { animation-delay: .75s; }
+      .pronta .benvenuto > :nth-child(2) { animation-delay: .85s; }
+      .pronta .benvenuto > :nth-child(3) { animation-delay: .95s; }
+      .pronta .benvenuto > :nth-child(4) { animation-delay: 1.05s; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-    footer {
-      font-size: 13px;
-      color: #000000;
-      margin-top: 30px;
+    @media (min-width: 720px) {
+      .azioni { flex-direction: row; }
+      .azioni, .orari { max-width: 540px; }
+      .azioni .tasto { flex: 1; white-space: nowrap; }
     }
-
-    .find-church {
-      background-color: #ffffff;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    
-    .find-church h2 {
-      font-weight: bold;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-
-    .find-church p {
-      font-size: 1em;
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .find-church a.find-church-btn {
-      background-color: #4CAF50;
-      color: white;
-      padding: 12px 25px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      display: inline-block;
-      transition: background-color 0.3s ease;
-    }
-
-    .find-church a.find-church-btn:hover {
-      background-color: #3e8e41;
-    }
-
-    @media (max-width: 480px) {
-      .btn {
-        width: 80%;
-      }
+    @media (max-width: 380px) {
+      .lis .riquadro { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <img class="logo-chiesa" src="Logo" alt="Logo Chiesa">
-    <div class="info">
-      <h1>Chiesa Cristiana Evangelica Pentecostale <span class="subtitle">"Assemblee di Dio in Italia"</span></h1>
-      <p>📍 Via S. Giacomo 1, Chieri (TO)</p>
-      <p>🗓️ Giovedì ore 19:00 | Domenica ore 17:30</p>
-         <p>🆓 Ingresso Libero | Supporto LIS ✌🏻</p>
-    </div>
-  </header>
+  <!-- Icone (stile tratto) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-mappa" viewBox="0 0 24 24"><path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M17.5 2.5h-3a5 5 0 0 0-5 5v3h-3v4h3v7h4v-7h3l1-4h-4v-3a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+    <symbol id="i-bambini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7.5h3.3a2.8 2.8 0 0 1 0 5.6H9.5"/></symbol>
+    <symbol id="i-porta" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21"/><path d="M3 21h18"/><path d="M14.5 12h.01"/></symbol>
+    <symbol id="i-mani" viewBox="0 0 24 24"><path d="M7.5 13V6.2a1.4 1.4 0 0 1 2.8 0V11"/><path d="M10.3 10V4.6a1.4 1.4 0 0 1 2.8 0V11"/><path d="M13.1 10.5V5.8a1.4 1.4 0 0 1 2.8 0v6.7"/><path d="M15.9 12.5l1.3-2a1.4 1.4 0 0 1 2.4 1.5l-2.8 5.2A6 6 0 0 1 11.5 20h-.7a5.8 5.8 0 0 1-5.8-5.8v-2.4a1.4 1.4 0 0 1 2.5-.9"/></symbol>
+    <symbol id="i-domanda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.6-2.7 4"/><path d="M12 17.5h.01"/></symbol>
+  </svg>
 
-  <div class="buttons">
-    <h2>Contattaci:</h2>
-    <a class="btn facebook" href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank">
-      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
-      Facebook
-    </a>
-    <a class="btn instagram" href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank">
-      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
-      Instagram
-    </a>
-    <a class="btn whatsapp" href="https://wa.me/393487748898" target="_blank">
-      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-      WhatsApp
-    </a>
-    <a class="btn gmail" href="mailto:adichieri@gmail.com" target="_blank">
-      <img src="https://cdn-icons-png.flaticon.com/512/542/542689.png" alt="Gmail">
-      Gmail
-    </a>
-  </div>
+  <main>
+    <header class="copertina">
+      <div class="marchio">
+        <div class="righe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <img class="logo" src="assets/logo.webp" width="600" height="323" fetchpriority="high" alt="Chiesa Evangelica Pentecostale ADI Chieri">
+      </div>
 
-  <section class="find-church">
-    <h2>Non sei a Chieri?</h2>
-    <p>
-      Scopri la Chiesa Cristiana Evangelica più vicina a te.<br>
-      Clicca qui e trova il luogo e gli orari.
-    </p>
-    <a href="https://www.assembleedidio.org/dove-siamo/" target="_blank" class="find-church-btn">
-      🔍 Trova una Chiesa!
-    </a>
-  </section>
+      <div class="benvenuto colonna">
+        <h1>Ti aspettiamo</h1>
+        <p class="intro">Siamo una chiesa evangelica a Chieri. Tutti sono benvenuti: puoi venire anche solo per ascoltare.</p>
+
+        <div class="orari">
+          <div class="orario"><span>Giovedì</span><span class="ora">ore 19:00</span></div>
+          <div class="orario"><span>Domenica</span><span class="ora">ore 17:30</span></div>
+          <p class="indirizzo">
+            <svg class="icona" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>Via San Giacomo 1, 10023 Chieri (TO)</span>
+          </p>
+          <div class="accoglienza">
+            <span><svg class="icona" aria-hidden="true"><use href="#i-porta"/></svg>Ingresso libero</span>
+            <span><svg class="icona" aria-hidden="true"><use href="#i-mani"/></svg>Supporto LIS</span>
+          </div>
+        </div>
+
+        <div class="azioni">
+          <a class="tasto pieno" href="https://wa.me/393487748898?text=Ciao!%20Vorrei%20qualche%20informazione%20sulla%20chiesa." target="_blank" rel="noopener">
+            <svg class="icona" aria-hidden="true"><use href="#i-chat"/></svg>Scrivici su WhatsApp
+          </a>
+          <a class="tasto vuoto" href="https://www.google.com/maps/search/?api=1&amp;query=Via+San+Giacomo+1%2C+10023+Chieri+TO" target="_blank" rel="noopener">
+            <svg class="icona" aria-hidden="true"><use href="#i-mappa"/></svg>Come arrivare
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="colonna lis" aria-labelledby="lis">
+      <div class="riquadro">
+        <span class="mani"><svg class="icona" aria-hidden="true"><use href="#i-mani"/></svg></span>
+        <div>
+          <h2 id="lis">Supporto in LIS</h2>
+          <p>Le persone sorde sono le benvenute: ai nostri incontri c’è il supporto nella Lingua dei Segni Italiana.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="colonna sezione" aria-labelledby="prima-volta">
+      <h2 id="prima-volta">È la tua prima volta?</h2>
+      <p>Ti accoglieremo con piacere. Ecco qualche informazione utile.</p>
+      <ul class="punti">
+        <li>
+          <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-bambini"/></svg></span>
+          <div><h3>Per i bambini</h3><p>La domenica c’è la scuola domenicale: con giochi e attività, i bambini scoprono le storie della Bibbia.</p></div>
+        </li>
+        <li>
+          <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-auto"/></svg></span>
+          <div><h3>Parcheggio</h3><p>Puoi lasciare l’auto nei parcheggi pubblici della zona. Sulle strisce blu controlla i cartelli per orari e tariffe.</p></div>
+        </li>
+        <li>
+          <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+          <div><h3>Vuoi conoscerci prima?</h3><p>Su <a href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">Instagram</a> e <a href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank" rel="noopener">Facebook</a> trovi foto e video dei nostri incontri, così puoi farti un’idea di come viviamo i culti.</p></div>
+        </li>
+        <li>
+          <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-domanda"/></svg></span>
+          <div><h3>Hai una domanda?</h3><p><a href="https://wa.me/393487748898?text=Ciao!%20Vorrei%20qualche%20informazione%20sulla%20chiesa." target="_blank" rel="noopener">Scrivici su WhatsApp</a> prima di venire: ti rispondiamo volentieri.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="colonna sezione" aria-labelledby="chi-siamo">
+      <h2 id="chi-siamo">Chi siamo</h2>
+      <p>Siamo una comunità cristiana evangelica pentecostale. Ci riuniamo per pregare, lodare Dio e ascoltare la Bibbia, e crediamo che Gesù possa cambiare la vita di chiunque, ancora oggi.</p>
+      <p>Facciamo parte delle Chiese Cristiane Evangeliche «Assemblee di Dio in Italia» (ADI), presenti in tutta Italia.</p>
+      <div class="social">
+        <a class="tasto vuoto" href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">
+          <svg class="icona" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
+        </a>
+        <a class="tasto vuoto" href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank" rel="noopener">
+          <svg class="icona" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook
+        </a>
+      </div>
+    </section>
+
+    <section class="contatti" aria-labelledby="contatti">
+      <div class="colonna">
+        <h2 id="contatti">Restiamo in contatto</h2>
+        <p class="sotto">Scrivici o seguici sui social.</p>
+
+        <ul class="elenco">
+          <li><a class="contatto" href="https://wa.me/393487748898?text=Ciao!%20Vorrei%20qualche%20informazione%20sulla%20chiesa." target="_blank" rel="noopener">
+            <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <span class="testo"><b>WhatsApp</b><span>348 774 8898</span></span>
+            <svg class="icona freccia" aria-hidden="true"><use href="#i-freccia"/></svg></a></li>
+          <li><a class="contatto" href="mailto:adichieri@gmail.com?subject=Informazioni">
+            <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="testo"><b>Email</b><span>adichieri@gmail.com</span></span>
+            <svg class="icona freccia" aria-hidden="true"><use href="#i-freccia"/></svg></a></li>
+          <li><a class="contatto" href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">
+            <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+            <span class="testo"><b>Instagram</b><span>@chiesaevangelicaadichieri</span></span>
+            <svg class="icona freccia" aria-hidden="true"><use href="#i-freccia"/></svg></a></li>
+          <li><a class="contatto" href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank" rel="noopener">
+            <span class="segno"><svg class="icona" aria-hidden="true"><use href="#i-facebook"/></svg></span>
+            <span class="testo"><b>Facebook</b><span>Chiesa Evangelica ADI Chieri</span></span>
+            <svg class="icona freccia" aria-hidden="true"><use href="#i-freccia"/></svg></a></li>
+        </ul>
+
+        <div class="altrove">
+          <h3>Non sei a Chieri?</h3>
+          <p>Trova la chiesa ADI più vicina a te, con indirizzo e orari.</p>
+          <a class="tasto" href="https://www.assembleedidio.org/dove-siamo/" target="_blank" rel="noopener">
+            <svg class="icona" aria-hidden="true"><use href="#i-cerca"/></svg>Trova una chiesa
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>Per maggiori informazioni sulle "Assemblee di Dio in Italia":</p>
-    <a class="adi" href="https://www.assembleedidio.org/" target="_blank">
-      <img src="LogoADI" alt="Logo ADI">
-      Visita il sito ufficiale
-    </a>
+    <div class="colonna">
+      <a class="link-adi" href="https://www.assembleedidio.org/" target="_blank" rel="noopener">
+        <img src="assets/logo-adi.webp" width="225" height="225" loading="lazy" decoding="async" alt="">
+        <span>
+          <small>Facciamo parte delle</small>
+          <b>Assemblee di Dio in Italia</b>
+          <span class="vai">Visita il sito ufficiale <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></span>
+        </span>
+      </a>
+      <div class="fondo">
+        <p class="nome-chiesa"><b>Chiesa Evangelica Pentecostale ADI Chieri</b>Via San Giacomo 1, 10023 Chieri (TO)</p>
+        <a class="su" href="#">Torna su <svg class="icona" aria-hidden="true"><use href="#i-freccia"/></svg></a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    // Apertura appena logo e font sono arrivati (oppure dopo 1,5 secondi, vedi <head>)
+    (function () {
+      var logo = document.querySelector(".marchio .logo");
+      var attese = [new Promise(function (ok) {
+        if (logo.complete) ok(); else { logo.addEventListener("load", ok); logo.addEventListener("error", ok); }
+      })];
+      if (document.fonts && document.fonts.load) {
+        attese.push(document.fonts.load('700 1em "Bricolage Grotesque"').catch(function () {}));
+        attese.push(document.fonts.load('400 1em "Literata"').catch(function () {}));
+      }
+      Promise.all(attese).then(window.apri);
+    })();
+    document.querySelector(".su").addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  </script>
 
 </body>
 </html>
