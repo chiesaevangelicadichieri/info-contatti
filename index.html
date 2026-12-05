@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chiesa Evangelica Pentecostale ADI Chieri</title>
-  <meta name="description" content="Chiesa evangelica a Chieri, in Via San Giacomo 1. Ci incontriamo il giovedì alle 19:00 e la domenica alle 17:30. Ingresso libero, supporto LIS. Tutti sono benvenuti.">
+  <meta name="description" content="Chiesa evangelica a Chieri, in Via San Giacomo 1. Ci incontriamo il giovedì alle 19:00 e la domenica alle 17:30. Supporto LIS. Tutti sono benvenuti!">
   <meta name="theme-color" content="#F5F8FC">
 
   <!-- Anteprima quando il link viene condiviso (WhatsApp, Facebook…) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Chiesa Evangelica Pentecostale ADI Chieri">
-  <meta property="og:description" content="Ti aspettiamo in Via San Giacomo 1: giovedì ore 19:00, domenica ore 17:30. Ingresso libero, supporto LIS.">
+  <meta property="og:description" content="Ti aspettiamo in Via San Giacomo 1: giovedì ore 19:00, domenica ore 17:30. Supporto LIS. Tutti sono benvenuti!">
   <meta property="og:url" content="https://chiesaevangelicadichieri.github.io/info-contatti/">
   <meta property="og:image" content="https://chiesaevangelicadichieri.github.io/info-contatti/assets/anteprima.jpg">
   <meta property="og:image:width" content="1200">
@@ -88,7 +88,8 @@
 
     .benvenuto { text-align: center; margin-top: 34px; }
     h1 { font-family: var(--f-titoli); font-weight: 750; font-size: clamp(2.6rem, 10vw, 3.7rem); line-height: .98; letter-spacing: -.025em; color: var(--blu); }
-    .intro { font-size: 1.15rem; line-height: 1.55; max-width: 27em; margin: 16px auto 0; }
+    .intro { font-size: 1.08rem; line-height: 1.6; max-width: 32em; margin: 16px auto 0; }
+    .intro p + p { margin-top: 10px; }
 
     /* i due appuntamenti: l'ora grande, da leggere al volo */
     .orari { margin: 30px auto 0; max-width: 460px; }
@@ -100,10 +101,14 @@
     .indirizzo { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 18px;
       font-family: var(--f-titoli); font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: var(--testo); }
     .indirizzo .icona { color: var(--blu); }
-    .accoglienza { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-    .accoglienza span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--cielo); color: var(--blu-scuro);
-      font-family: var(--f-titoli); font-weight: 600; font-size: .92rem; }
-    .accoglienza .icona { width: 17px; height: 17px; }
+    .benvenuti { margin-top: 10px; font-family: var(--f-titoli); font-weight: 750; font-size: 1.3rem; color: var(--blu); }
+    /* LIS in evidenza: fascia piena, simbolo grande */
+    .lis { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 16px 20px; border-radius: 22px; background: var(--cielo); color: var(--blu-scuro); text-align: left;
+      border: 2px solid #C9DAF3; }
+    .lis .mani { width: 58px; height: 58px; flex: none; border-radius: 16px; background: var(--blu); color: var(--bianco); display: grid; place-items: center; }
+    .lis .mani .icona { width: 36px; height: 36px; stroke-width: 1.7; }
+    .lis b { display: block; font-family: var(--f-titoli); font-weight: 800; font-size: clamp(1.6rem, 7vw, 1.95rem); line-height: 1; letter-spacing: -.02em; }
+    .lis small { display: block; margin-top: 4px; font-family: var(--f-titoli); font-weight: 600; font-size: 1rem; color: var(--ardesia); }
 
     .azioni { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 18px auto 0; }
     .tasto { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 22px; border-radius: 999px;
@@ -121,12 +126,6 @@
     .sezione > p + p { margin-top: 12px; }
 
     /* LIS: il punto che distingue Chieri */
-    .lis { margin-top: 56px; }
-    .lis .riquadro { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; padding: 24px; border-radius: 24px; background: var(--blu); color: var(--bianco); }
-    .lis .mani { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
-    .lis .mani .icona { width: 36px; height: 36px; stroke-width: 1.6; }
-    .lis h2 { color: var(--bianco); font-size: clamp(1.45rem, 5vw, 1.7rem); }
-    .lis p { margin-top: 6px; color: #E3ECFA; }
 
     .punti { list-style: none; margin-top: 10px; }
     .punti li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; }
@@ -142,9 +141,7 @@
     .versetto blockquote::before { content: "“"; display: block; font-family: var(--f-titoli); font-weight: 800; font-size: 4.5rem; line-height: .7; color: var(--cielo-vivo); margin-bottom: 4px; }
     .versetto cite { display: block; margin-top: 14px; font-family: var(--f-titoli); font-style: normal; font-weight: 650; color: var(--ardesia); }
 
-    .social { display: flex; gap: 12px; margin-top: 20px; }
-    .social .tasto { flex: 1; min-height: 50px; }
-
+    
     /* ---------- Contatti (fondo scuro) ---------- */
     .contatti { margin-top: 80px; padding: 56px 0 48px; color: var(--bianco); background: var(--notte); border-top-left-radius: 40px; }
     .contatti h2 { color: var(--bianco); }
@@ -203,6 +200,7 @@
       .pronta .benvenuto > :nth-child(2) { animation-delay: .85s; }
       .pronta .benvenuto > :nth-child(3) { animation-delay: .95s; }
       .pronta .benvenuto > :nth-child(4) { animation-delay: 1.05s; }
+      .pronta .benvenuto > :nth-child(5) { animation-delay: 1.15s; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
@@ -210,9 +208,6 @@
       .azioni { flex-direction: row; }
       .azioni, .orari { max-width: 540px; }
       .azioni .tasto { flex: 1; white-space: nowrap; }
-    }
-    @media (max-width: 380px) {
-      .lis .riquadro { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -230,7 +225,6 @@
     <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
     <symbol id="i-bambini" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></symbol>
     <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7.5h3.3a2.8 2.8 0 0 1 0 5.6H9.5"/></symbol>
-    <symbol id="i-porta" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21"/><path d="M3 21h18"/><path d="M14.5 12h.01"/></symbol>
     <symbol id="i-mani" viewBox="0 0 24 24"><path d="M7.5 13V6.2a1.4 1.4 0 0 1 2.8 0V11"/><path d="M10.3 10V4.6a1.4 1.4 0 0 1 2.8 0V11"/><path d="M13.1 10.5V5.8a1.4 1.4 0 0 1 2.8 0v6.7"/><path d="M15.9 12.5l1.3-2a1.4 1.4 0 0 1 2.4 1.5l-2.8 5.2A6 6 0 0 1 11.5 20h-.7a5.8 5.8 0 0 1-5.8-5.8v-2.4a1.4 1.4 0 0 1 2.5-.9"/></symbol>
     <symbol id="i-domanda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.6-2.7 4"/><path d="M12 17.5h.01"/></symbol>
   </svg>
@@ -243,8 +237,11 @@
       </div>
 
       <div class="benvenuto colonna">
-        <h1>Qui c’è posto anche per te</h1>
-        <p class="intro">Siamo una chiesa evangelica a Chieri e ti accogliamo così come sei. Non serve prenotare: vieni quando vuoi, anche solo per ascoltare.</p>
+        <h1>Chi siamo</h1>
+        <div class="intro">
+          <p>Siamo una comunità cristiana evangelica pentecostale: persone diverse, unite dalla fede in Gesù. Ci ritroviamo per pregare, cantare e ascoltare la Bibbia, e crediamo che Gesù possa cambiare la vita di chiunque, ancora oggi.</p>
+          <p>Facciamo parte delle Chiese Cristiane Evangeliche «Assemblee di Dio in Italia» (ADI), presenti in tutta Italia.</p>
+        </div>
 
         <div class="orari">
           <div class="giorni">
@@ -255,10 +252,11 @@
             <svg class="icona" aria-hidden="true"><use href="#i-pin"/></svg>
             <span>Via San Giacomo 1, 10023 Chieri (TO)</span>
           </p>
-          <div class="accoglienza">
-            <span><svg class="icona" aria-hidden="true"><use href="#i-porta"/></svg>Ingresso libero</span>
-            <span><svg class="icona" aria-hidden="true"><use href="#i-mani"/></svg>Supporto LIS</span>
-          </div>
+          <p class="benvenuti">Tutti sono benvenuti!</p>
+          <p class="lis">
+            <span class="mani"><svg class="icona" aria-hidden="true"><use href="#i-mani"/></svg></span>
+            <span><b>Supporto LIS</b><small>Lingua dei Segni Italiana</small></span>
+          </p>
         </div>
 
         <div class="azioni">
@@ -271,16 +269,6 @@
         </div>
       </div>
     </header>
-
-    <section class="colonna lis" aria-labelledby="lis">
-      <div class="riquadro">
-        <span class="mani"><svg class="icona" aria-hidden="true"><use href="#i-mani"/></svg></span>
-        <div>
-          <h2 id="lis">Nessuno resta fuori</h2>
-          <p>Le persone sorde qui sono di casa: ai nostri incontri c’è il supporto nella Lingua dei Segni Italiana.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="colonna sezione" aria-labelledby="prima-volta">
       <h2 id="prima-volta">La prima volta? Ti mettiamo a tuo agio</h2>
@@ -309,20 +297,6 @@
       <blockquote>Venite a me, voi tutti che siete affaticati e oppressi, e io vi darò riposo.</blockquote>
       <figcaption><cite>Matteo 11:28</cite></figcaption>
     </figure>
-
-    <section class="colonna sezione" aria-labelledby="chi-siamo">
-      <h2 id="chi-siamo">Chi siamo</h2>
-      <p>Siamo una comunità cristiana evangelica pentecostale: persone diverse, unite dalla fede in Gesù. Ci ritroviamo per pregare, cantare e ascoltare la Bibbia, e crediamo che Gesù possa cambiare la vita di chiunque, ancora oggi.</p>
-      <p>Facciamo parte delle Chiese Cristiane Evangeliche «Assemblee di Dio in Italia» (ADI), presenti in tutta Italia.</p>
-      <div class="social">
-        <a class="tasto vuoto" href="https://www.instagram.com/chiesaevangelicaadichieri" target="_blank" rel="noopener">
-          <svg class="icona" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
-        </a>
-        <a class="tasto vuoto" href="https://www.facebook.com/ChiesaEvangelicaADIChieri" target="_blank" rel="noopener">
-          <svg class="icona" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook
-        </a>
-      </div>
-    </section>
 
     <section class="contatti" aria-labelledby="contatti">
       <div class="colonna">
